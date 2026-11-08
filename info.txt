@@ -1,0 +1,12 @@
+-Push les CSV -> P
+-Météo: supprimer les donnée en avant 2005 ->P
+-Nouveau CSV: Code Postal/ville -> D
+-Nettoyage Table Accident -> Y
+-Joindre table accidents -> P
+-Formater la date aaaa-MM-jj pour toute les tables -> D
+-Jointure Accident/CodePostal/Ville -> D
+-Nettoyage de la nouvelle dataset->Y
+-Calcul Moyenne/Median/Mode/Max/Min/Variance/Cov/Ecart_Type/Ecart_Moy->P
+
+
+-Rapport -> Y
