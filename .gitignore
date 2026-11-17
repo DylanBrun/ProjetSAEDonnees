@@ -227,3 +227,6 @@ Cara/caract.csv
 Lieu/lieux.csv
 Usagers/usagers.csv
 Vehicules/vehicules.csv
+
+# Jointure générée par join_all_csv.py
+accidents.csv
