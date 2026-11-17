@@ -221,3 +221,12 @@ __marimo__/
 
 # Fichiers de données trop volumineux pour GitHub (>100 Mo)
 Meteo/Q_01_previous-1950-2024_RR-T-Vent.csv
+
+# CSV fusionnés (toutes années) générés par fusion_annees_csv.py
+Cara/caract.csv
+Lieu/lieux.csv
+Usagers/usagers.csv
+Vehicules/vehicules.csv
+
+# Jointure générée par join_all_csv.py
+accidents.csv
