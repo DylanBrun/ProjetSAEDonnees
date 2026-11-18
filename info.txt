@@ -10,3 +10,31 @@
 
 
 -Rapport -> Y
+
+
+semaine 3
+
+-Nouvelle colonne jour de la semaine et comparer les jours -> D
+-Ajouter la gravité dans le dataset et la rendre ordinal -> D
+
+Visualisation:
+-Graphique nombre d'accident par jour de la semaine | Histogramme -> Y
+
+-Graphique nombre d'accident sur les heures | Courbe -> P
+-Passage de changement d'heure -> P
+
+-Par jours des années | Courbe -> D
+
+-Visualiser la gravité (attention aux valeurs) par rapport à la VMA | Histogramme -> I
+
+Explication de nos choix en modélisation -> Y
+
+Semaine 4
+Regression:
+-Prédiction d'une journée de la semaine des années -> P
+
+Classification:
+-VMA/Gravite -> I
+
+-Réseau de Neuronne
+-Prédire de manière journalière -> D
