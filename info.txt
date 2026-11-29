@@ -21,7 +21,15 @@ Visualisation:
 -Graphique nombre d'accident par jour de la semaine | Histogramme -> Y
 
 -Graphique nombre d'accident sur les heures | Courbe -> P
--Passage de changement d'heure -> P
+    -> 2020 retirée : année faussée par le confinement du Covid-19.
+-Passage de changement d'heure -> P | pour chaque année de 2014 à 2024, le dernier dimanche de mars et d'octobre.
+    -> On étudie le lundi qui suit le changement (manque de sommeil), comparé aux lundis du même mois.
+    -> 2020 retirée : année faussée par le confinement du Covid-19
+    -> Retirés car le lundi suivant est un jour férié:
+       - 27/03/2016 : lundi 28/03/2016 = lundi de Pâques
+       - 31/10/2021 : lundi 01/11/2021 = Toussaint
+       - 31/03/2024 : lundi 01/04/2024 = lundi de Pâques
+    (+8% en passage été) -10% en passage hiver -> Moins de sommeil d'un côté et plus de sommeil de l'autre, moins impactant que l'absence de luminosité.
 
 -Par jours des années | Courbe -> D
 
