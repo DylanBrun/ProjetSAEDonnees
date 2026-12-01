@@ -17,7 +17,7 @@ df = cara.merge(lieux, on="Num_Acc")
 df = df.merge(conducteurs, on="Num_Acc")
 df = df.merge(ville, left_on="com", right_on="#Code_commune_INSEE", how="left")
 
-df = df[["Num_Acc", "date", "adr", "Nom_de_la_commune", "vma", "lum", "an_nais"]]
-df.columns = ["Num_Acc", "date", "Adr", "Com", "VMA", "LUM", "An_Nais"]
+df = df[["Num_Acc", "date", "adr", "Nom_de_la_commune", "vma", "lum", "an_nais", "grav"]]
+df.columns = ["Num_Acc", "date", "Adr", "Com", "VMA", "LUM", "An_Nais", "Grav"]
 
 df.to_csv("accidents.csv", sep=";", index=False, date_format="%d/%m/%Y %H:%M")
