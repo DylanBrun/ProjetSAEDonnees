@@ -32,6 +32,11 @@ Visualisation:
     (+8% en passage été) -10% en passage hiver -> Moins de sommeil d'un côté et plus de sommeil de l'autre, moins impactant que l'absence de luminosité.
 
 -Par jours des années | Courbe -> D
+    -> accidents_par_jour_annees.png : pour chaque jour du calendrier (1er janvier, 2 janvier, ... 31 décembre),
+       le nombre total d'accidents ce jour-là en additionnant toutes les années.
+    -> 2020 retirée : année faussée par le confinement du Covid-19.
+    -> 29/02 retiré : il n'existe que 2 années sur 10 (2016 et 2024), il ferait un faux creux.
+    -> Plus d'accidents en juin et en septembre-octobre, moins mi-août (vacances) et fin décembre (minimum le 25/12).
 
 -Visualiser la gravité (attention aux valeurs) par rapport à la VMA | Histogramme -> I
 
