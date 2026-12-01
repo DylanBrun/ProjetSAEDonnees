@@ -22,4 +22,6 @@ df.columns = ["Num_Acc", "date", "Adr", "Com", "VMA", "LUM", "An_Nais", "Grav"]
 
 df["Grav"] = df["Grav"].map({"1": "0", "4": "1", "3": "2", "2": "3"})
 
+df["Jour_Semaine"] = df["date"].dt.day_of_week.map({0: "Lundi", 1: "Mardi", 2: "Mercredi", 3: "Jeudi", 4: "Vendredi", 5: "Samedi", 6: "Dimanche"})
+
 df.to_csv("accidents.csv", sep=";", index=False, date_format="%d/%m/%Y %H:%M")
