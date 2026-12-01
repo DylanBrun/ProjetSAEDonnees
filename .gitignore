@@ -231,3 +231,4 @@ Vehicules/vehicules.csv
 # Jointure générée par join_all_csv.py
 accidents.csv
 accidents_par_jour_semaine.csv
+accidents_par_jour_annees.csv
