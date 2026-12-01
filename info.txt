@@ -19,9 +19,14 @@ semaine 3
 
 Visualisation:
 -Graphique nombre d'accident par jour de la semaine | Histogramme -> Y
+Le vendredi est le jour le plus accidentogène, avec environ 39 % d'accidents de plus que le dimanche. On peut l'expliquer par l'addition de plusieurs trafics : les trajets domicile-travail, les départs en week-end, les sorties du vendredi soir et la fatigue accumulée dans la semaine.
+- Le dimanche est le jour le plus calme : moins de trajets pour le travail, donc moins de voitures sur la route.
+- Du mardi au jeudi, les chiffres sont presque identiques (environ 14,7 %), ce qui correspond à une circulation de semaine régulière.
+- Le lundi est un peu plus bas que les autres jours de semaine.
 
 -Graphique nombre d'accident sur les heures | Courbe -> P
     -> 2020 retirée : année faussée par le confinement du Covid-19.
+
 -Passage de changement d'heure -> P | pour chaque année de 2014 à 2024, le dernier dimanche de mars et d'octobre.
     -> On étudie le lundi qui suit le changement (manque de sommeil), comparé aux lundis du même mois.
     -> 2020 retirée : année faussée par le confinement du Covid-19
@@ -39,8 +44,17 @@ Visualisation:
     -> Plus d'accidents en juin et en septembre-octobre, moins mi-août (vacances) et fin décembre (minimum le 25/12).
 
 -Visualiser la gravité (attention aux valeurs) par rapport à la VMA | Histogramme -> I
+Observations :
+- En ville (30 et 50 km/h), on trouve la majorité des accidents (64 %), mais ce sont les moins graves : environ 3 % de tués et une large majorité de blessés légers. Passer de 50 à 30 km/h réduit encore la part d'accidents graves.
+- 80 km/h est la limitation la plus meurtrière : 14,8 % de tués et 72 % d'accidents avec au moins un hospitalisé ou un tué. Ce n'est pas la vitesse seule qui l'explique, mais le type de route. Les accidents à 80 km/h se produisent à 83 % sur des routes départementales et à 97 % sur des routes à double sens. Depuis 2018, la limite y est de 80 km/h : ce sont des routes de campagne sans séparation, où les chocs frontaux et les sorties de route contre un obstacle (arbre, fossé) sont fréquents. Ce taux est stable d'une année à l'autre (entre 14,1 % et 15,4 %).
+- À 90 et 110 km/h, la gravité baisse (environ 7 % de tués), car ce sont surtout des voies rapides et des autoroutes à chaussées séparées (70 % des accidents à 110 km/h) : pas de véhicule en face et des glissières de sécurité.
+- À 130 km/h, il y a peu d'accidents (2 %), mais ils sont graves (10,9 % de tués) : l'autoroute est sûre, mais quand un choc arrive à cette vitesse, ses conséquences sont lourdes.
 
 Explication de nos choix en modélisation -> Y
+
+Nous avons choisis différents type de modélisation, nous avons décidé de faire une Regression d'une journée de la semaine des années afin de pouvoir les prédires
+Nous tenterons aussi de tenter une Classification pour trouver la gravité de l'accident
+Et enfin, si nos machines le permette et avons assez de temps, nous tenterons un réseau de neuronne prennant en entrée différentes donnée pour pouvoir prédire le nombre d'accident précis dans une journée future
 
 Semaine 4
 Regression:
