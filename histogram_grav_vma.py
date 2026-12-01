@@ -7,7 +7,7 @@ df["VMA"] = pd.to_numeric(df["VMA"], errors="coerce")
 df["Grav"] = pd.to_numeric(df["Grav"], errors="coerce")
 
 d = df.dropna(subset=["VMA", "Grav"])
-d = d[d["Grav"].isin([1, 2, 3, 4])]
+d = d[d["Grav"].isin([0, 1, 2, 3])]
 d = d[d["VMA"].between(5, 130)]
 
 d["VMA_classe"] = pd.cut(
@@ -15,7 +15,8 @@ d["VMA_classe"] = pd.cut(
     bins=[0, 50, 80, 130],
     labels=["≤ 50 km/h", "51-80 km/h", "81-130 km/h"] )
 
-labels = {1: "Indemne", 4: "Blessé léger", 3: "Blessé hospitalisé", 2: "Tué"}
+# Grav est rendue ordinale dans join_all_csv.py : 0 indemne < 1 léger < 2 hospitalisé < 3 tué
+labels = {0: "Indemne", 1: "Blessé léger", 2: "Blessé hospitalisé", 3: "Tué"}
 ordre = ["Indemne", "Blessé léger", "Blessé hospitalisé", "Tué"]
 d["Grav_label"] = d["Grav"].map(labels)
 
