@@ -45,10 +45,10 @@ Le vendredi est le jour le plus accidentogène, avec environ 39 % d'accidents de
 
 -Visualiser la gravité (attention aux valeurs) par rapport à la VMA | Histogramme -> I
 Observations :
-- En ville (30 et 50 km/h), on trouve la majorité des accidents (64 %), mais ce sont les moins graves : environ 3 % de tués et une large majorité de blessés légers. Passer de 50 à 30 km/h réduit encore la part d'accidents graves.
-- 80 km/h est la limitation la plus meurtrière : 14,8 % de tués et 72 % d'accidents avec au moins un hospitalisé ou un tué. Ce n'est pas la vitesse seule qui l'explique, mais le type de route. Les accidents à 80 km/h se produisent à 83 % sur des routes départementales et à 97 % sur des routes à double sens. Depuis 2018, la limite y est de 80 km/h : ce sont des routes de campagne sans séparation, où les chocs frontaux et les sorties de route contre un obstacle (arbre, fossé) sont fréquents. Ce taux est stable d'une année à l'autre (entre 14,1 % et 15,4 %).
-- À 90 et 110 km/h, la gravité baisse (environ 7 % de tués), car ce sont surtout des voies rapides et des autoroutes à chaussées séparées (70 % des accidents à 110 km/h) : pas de véhicule en face et des glissières de sécurité.
-- À 130 km/h, il y a peu d'accidents (2 %), mais ils sont graves (10,9 % de tués) : l'autoroute est sûre, mais quand un choc arrive à cette vitesse, ses conséquences sont lourdes.
+En ville (≤ 50 km/h), on trouve la majorité des conducteurs (62,3 %), mais ce sont les moins graves : 51,6 % sont indemnes, 37,1 % sont blessés légers et seulement 1,2 % sont tués. Au total, 11,3 % des conducteurs sont hospitalisés ou tués.
+Entre 51 et 80 km/h, c'est la classe la plus grave : 6,0 % de tués (cinq fois plus qu'en ville) et 26,7 % d'hospitalisés. 32,7 % des conducteurs sont hospitalisés ou tués, et seulement 36,4 % sont indemnes. Pourtant, elle ne représente que 22,2 % des conducteurs. Ce n'est pas la vitesse seule qui l'explique, mais le type de route : ce sont surtout des routes secondaires à double sens, sans séparateur central, où les chocs frontaux et les sorties de route contre un obstacle (arbre, fossé) sont fréquents.
+Entre 81 et 130 km/h, la gravité baisse : 2,8 % de tués et 12,1 % d'hospitalisés, soit 14,8 % d'hospitalisés ou tués. Cette classe regroupe surtout des voies rapides et des autoroutes à chaussées séparées : pas de véhicule en face et des glissières de sécurité. Elle représente 15,4 % des conducteurs.
+Conclusion : la gravité n'augmente pas régulièrement avec la VMA. Elle est faible en ville, maximale entre 51 et 80 km/h, puis plus basse sur les voies rapides. Le type de route compte donc autant que la vitesse.
 
 Explication de nos choix en modélisation -> Y
 
