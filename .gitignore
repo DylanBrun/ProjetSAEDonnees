@@ -232,3 +232,4 @@ Vehicules/vehicules.csv
 accidents.csv
 accidents_par_jour_semaine.csv
 accidents_par_jour_annees.csv
+modele_accidents.pt
