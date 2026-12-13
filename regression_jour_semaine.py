@@ -35,23 +35,31 @@ NOMS_MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
 
 def charger_donnees(fichier):
     """Renvoie un DataFrame avec une ligne par jour : date, année, mois, jour, nb_accidents."""
+    # On ne lit que les deux colonnes utiles, ce qui accélère le chargement du gros fichier
     df = pd.read_csv(fichier, sep=";", dtype=str, usecols=["Num_Acc", "date"])
     df["date"] = pd.to_datetime(df["date"], format="%d/%m/%Y %H:%M")
 
     # Le fichier contient une ligne par usager : on ne garde qu'une ligne par accident
     accidents = df.drop_duplicates("Num_Acc")
 
+    # normalize() remet l'heure à 00:00 : tous les accidents d'une même journée ont alors la même date,
+    # et value_counts() compte combien il y en a pour chaque journée
     par_jour = accidents["date"].dt.normalize().value_counts().sort_index()
     jours = pd.DataFrame({"date": par_jour.index, "nb_accidents": par_jour.to_numpy()})
     jours["annee"] = jours["date"].dt.year
     jours["mois"] = jours["date"].dt.month
-    jours["jour"] = jours["date"].dt.dayofweek
+    jours["jour"] = jours["date"].dt.dayofweek  # 0 = lundi, ..., 6 = dimanche
 
     return jours[jours["annee"] != ANNEE_EXCLUE].reset_index(drop=True)
 
 
 def creer_modele():
     """Pipeline : one-hot sur jour et mois (première modalité retirée), année laissée telle quelle."""
+    # Le jour et le mois sont des catégories (vendredi n'est pas "4 fois plus" que lundi) :
+    # OneHotEncoder crée une colonne 0/1 par modalité. drop="first" retire lundi et janvier,
+    # qui servent de référence : chaque coefficient se lit donc comme un écart par rapport à eux.
+    # L'année est une vraie quantité, elle est transmise sans transformation ("passthrough").
+    # Le Pipeline enchaîne cette préparation puis la régression, en un seul objet à entraîner.
     preparation = ColumnTransformer([
         ("categories", OneHotEncoder(drop="first"), ["jour", "mois"]),
         ("tendance", "passthrough", ["annee"]),
@@ -62,6 +70,8 @@ def creer_modele():
 def evaluer(nom, y_reel, y_predit):
     """Affiche MAE, RMSE et R² sur une même ligne."""
     mae = mean_absolute_error(y_reel, y_predit)
+    # MAE : erreur moyenne en nombre d'accidents ; RMSE : pénalise davantage les grosses erreurs ;
+    # R² : part de la variation expliquée (1 = parfait, 0 = pas mieux que la moyenne)
     rmse = np.sqrt(mean_squared_error(y_reel, y_predit))
     r2 = r2_score(y_reel, y_predit)
     print(f"{nom:<22} MAE = {mae:5.1f}   RMSE = {rmse:5.1f}   R² = {r2:5.2f}")
@@ -69,6 +79,7 @@ def evaluer(nom, y_reel, y_predit):
 
 def afficher_coefficients(modele):
     """Affiche l'effet de chaque variable, lu par rapport au lundi et à janvier."""
+    # scikit-learn nomme les colonnes créées "étape__variable_valeur", par exemple "categories__jour_4" pour vendredi
     noms = modele.named_steps["preparation"].get_feature_names_out()
     coefs = pd.Series(modele.named_steps["regression"].coef_, index=noms)
 
@@ -109,6 +120,7 @@ def tracer_moyennes(test, prediction):
 def tracer_courbe(modele, jours):
     """Courbe dans le temps : réel de l'année précédant le test, puis modèle sur l'année de test et prédiction de l'année suivante."""
     debut, fin = ANNEE_TEST - 1, ANNEE_TEST + 1
+    # On fabrique un calendrier complet : le modèle peut ainsi prédire aussi des jours futurs, sans données réelles
     calendrier = pd.DataFrame({"date": pd.date_range(f"{debut}-01-01", f"{fin}-12-31")})
     calendrier["annee"] = calendrier["date"].dt.year
     calendrier["mois"] = calendrier["date"].dt.month
@@ -156,8 +168,21 @@ def predire_date(modele, jours, texte):
         print(f"   Valeur réelle : {reel.iloc[0]} accidents (écart : {prediction - reel.iloc[0]:+.0f})")
     elif date.year == ANNEE_EXCLUE:
         print(f"   Attention : {ANNEE_EXCLUE} a été retirée des données (Covid-19), la prédiction ignore le confinement")
-    if date.year > ANNEE_TEST + 1:
-        print("   Attention : on prolonge la tendance loin des données, la prédiction est moins fiable")
+
+
+def demander_oui_non(question):
+    """Pose une question fermée et renvoie True pour oui, False pour non."""
+    while True:
+        try:
+            reponse = input(f"{question} (o/n) : ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return False
+        if reponse in ("o", "oui"):
+            return True
+        if reponse in ("n", "non"):
+            return False
+        print("   Répondez par o (oui) ou n (non)")
 
 
 def mode_interactif(modele, jours):
@@ -175,7 +200,12 @@ def mode_interactif(modele, jours):
 
 
 def main():
-    jours = charger_donnees(FICHIER)
+    try:
+        jours = charger_donnees(FICHIER)
+    except FileNotFoundError:
+        print(f"Erreur : le fichier {FICHIER} est introuvable dans le dossier courant.")
+        print("Générez-le d'abord avec join_all_csv.py, puis lancez ce script depuis le dossier du projet.")
+        return
     variables = ["annee", "jour", "mois"]
 
     apprentissage = jours[jours["annee"] < ANNEE_TEST]
@@ -194,12 +224,15 @@ def main():
     evaluer("Régression linéaire", test["nb_accidents"], prediction)
 
     afficher_coefficients(modele)
-    tracer_courbe(modele, jours)
-    tracer_moyennes(test, prediction)
 
-    # Les graphiques s'affichent sans bloquer, pour pouvoir saisir des dates en même temps
-    plt.show(block=False)
-    plt.pause(0.1)
+    print()
+    if demander_oui_non("Voulez-vous générer et afficher les graphiques ?"):
+        tracer_courbe(modele, jours)
+        tracer_moyennes(test, prediction)
+        # Les graphiques s'affichent sans bloquer, pour pouvoir saisir des dates en même temps
+        plt.show(block=False)
+        plt.pause(0.1)
+
     mode_interactif(modele, jours)
     plt.close("all")
 
