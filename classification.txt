@@ -1,0 +1,27 @@
+Comparaison des modèles de prédiction de la gravité des accidents
+
+1. Premier modèle : utilisation de la VMA seule
+Dans un premier temps, nous avons testé un modèle utilisant uniquement la VMA (vitesse maximale autorisée) pour prédire la gravité des accidents.
+
+Les résultats obtenus sont les suivants :
+- Accuracy : 41,72 %
+- F1-score pondéré : 0,43
+L'analyse par classe montre des résultats insuffisants : le F1-score est de 0,54 pour les personnes indemnes, 0,11 pour les blessés légers, 0,27 pour les blessés hospitalisés et 0,39 pour les personnes tuées.
+
+Ces résultats montrent que la VMA seule ne permet pas de prédire correctement la gravité des accidents, car celle-ci dépend de nombreux autres facteurs.
+2. Deuxième modèle : utilisation de plusieurs caractéristiques
+Afin d'améliorer les prédictions, nous avons développé un deuxième modèle en intégrant plusieurs caractéristiques du jeu de données : la VMA, l'âge des personnes, la luminosité, le type de collision, la catégorie de route, l'heure, le mois, le jour, le type de véhicule, les conditions de circulation, les équipements de sécurité et les manœuvres effectuées.
+
+Cette approche a permis d'obtenir une accuracy de 69 %, contre 41,72 % pour le premier modèle, soit une amélioration de 65,4 %.
+
+L'évolution du F1-score pour chaque classe est présentée ci-dessous :
+- Indemne : le F1-score passe de 0,54 à 0,82, soit une amélioration de 51,9 %.
+- Blessé léger : il passe de 0,11 à 0,12, soit une amélioration de 9,1 %.
+- Blessé hospitalisé : il passe de 0,27 à 0,48, soit une amélioration de 77,8 %.
+- Tué : il passe de 0,39 à 0,60, soit une amélioration de 53,8 %
+
+On constate une amélioration particulièrement importante pour les classes « Blessé hospitalisé » et « Tué ». La classe « Indemne » présente également une nette progression.
+
+En revanche, la classe « Blessé léger » reste difficile à prédire, avec un F1-score qui n'augmente que légèrement. Cela peut notamment s'expliquer par le déséquilibre entre les différentes classes.
+3. Conclusion
+Cette comparaison montre que l'utilisation de plusieurs caractéristiques permet d'obtenir de meilleures prédictions que l'utilisation de la VMA seule. L'accuracy passe de 41,72 % à 69 %, ce qui représente une progression significative. Toutefois, certaines classes restent difficiles à identifier, ce qui laisse des possibilités d'amélioration pour notre modèle.
