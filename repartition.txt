@@ -1,0 +1,35 @@
+Voici la répartition du travail que nous avons pu faire:
+
+Choix du sujet: A 3, nous avons choisis en parcourant le site du gouvernement, on a par exemple hésité sur une donné des PIB du Pays-Bas
+Dataset présent sur le site du gouvernement: https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2024
+Objectif de faire une analyse par rapport à la météo mais nous avons finalement décidé de nous concentrer sur le nombre d'accident
+
+
+Semaine 2
+-Push les CSV -> P
+-Météo: supprimer les donnée en avant 2005 ->P
+-Nouveau CSV: Code Postal/ville -> D
+-Nettoyage Table Accident -> Y
+-Joindre table accidents -> P
+-Formater la date aaaa-MM-jj pour toute les tables -> D
+-Jointure Accident/CodePostal/Ville -> D
+-Nettoyage de la nouvelle dataset->Y
+-Calcul Moyenne/Median/Mode/Max/Min/Variance/Cov/Ecart_Type/Ecart_Moy->P
+-Rapport -> Y
+
+Semaine 3 --> Arrivé de 
+
+-Nouvelle colonne jour de la semaine et comparer les jours -> D
+-Ajouter la gravité dans le dataset et la rendre ordinal -> D
+-Graphique nombre d'accident par jour de la semaine | Histogramme -> P
+-Graphique nombre d'accident sur les heures | Courbe -> P
+-Passage de changement d'heure -> P
+-Par jours des années | Courbe -> D
+-Visualiser la gravité (attention aux valeurs) par rapport à la VMA | Histogramme -> I
+-Explication de nos choix en modélisation & Rapport -> Y
+
+Semaine 4
+-Regression -> P
+-Classification:-> I
+-Réseau de Neuronne -> D
+-Rapport & Diapo -> Y

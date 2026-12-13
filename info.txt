@@ -51,17 +51,20 @@ Entre 81 et 130 km/h, la gravité baisse : 2,8 % de tués et 12,1 % d'hospitalis
 Conclusion : la gravité n'augmente pas régulièrement avec la VMA. Elle est faible en ville, maximale entre 51 et 80 km/h, puis plus basse sur les voies rapides. Le type de route compte donc autant que la vitesse.
 
 Explication de nos choix en modélisation -> Y
-
 Nous avons choisis différents type de modélisation, nous avons décidé de faire une Regression d'une journée de la semaine des années afin de pouvoir les prédires
 Nous tenterons aussi de tenter une Classification pour trouver la gravité de l'accident
 Et enfin, si nos machines le permette et avons assez de temps, nous tenterons un réseau de neuronne prennant en entrée différentes donnée pour pouvoir prédire le nombre d'accident précis dans une journée future
 
 Semaine 4
-Regression:
+Regression: -> P
 -Prédiction d'une journée de la semaine des années -> P
 
-Classification:
--VMA/Gravite -> I
+Classification:-> I
+Output: Gravite
 
--Réseau de Neuronne
--Prédire de manière journalière -> D
+-Réseau de Neuronne -> D
+input: jour de l'année (exemple 14 aout 2025), jour de la semaine (trouvé automatiquement);  output: prédire le nombre d'accidents -> D
+
+-Rapport Final -> Y
+
+-Diapo -> P

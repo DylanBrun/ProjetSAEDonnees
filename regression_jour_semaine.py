@@ -67,8 +67,7 @@ for annee, m in t:
     resultat = reg.predict([creer_ligne(annee, m)])[0]
     print("Prédiction pour un", noms_jours[JOUR].lower(), "de", str(m).zfill(2) + "/" + str(annee), ":", round(resultat), "accidents")
 
-# ===== Graphique : 2023 et 2024 réels + prédiction 2025 =====
-# Prédiction du modèle pour chaque jour choisi de 2023 à 2025
+
 jours_a_predire = pd.date_range("2023-01-01", "2025-12-31")
 jours_a_predire = jours_a_predire[jours_a_predire.dayofweek == JOUR]
 
