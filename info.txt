@@ -58,6 +58,23 @@ Et enfin, si nos machines le permette et avons assez de temps, nous tenterons un
 Semaine 4
 Regression: -> P
 -Prédiction d'une journée de la semaine des années -> P
+Résumé du code (regression_jour_semaine.py) :
+Objectif : prévoir combien d'accidents de la route il y aura un jour donné en France, à partir de l'année, du mois et du jour de la semaine.
+1. Préparation des données : le fichier contient une ligne par personne impliquée, on garde une seule ligne par accident, puis on compte le nombre d'accidents pour chaque jour. L'année 2020 est retirée car les confinements la rendent non représentative.
+2. Le modèle (régression linéaire) part d'un nombre de base, puis ajoute ou retire des accidents selon trois effets :
+   - l'année : environ 1,2 accident de moins par jour chaque année ;
+   - le jour de la semaine (comparé au lundi) : le vendredi est le pire jour (+34), le dimanche le plus calme (-18) ;
+   - le mois (comparé à janvier) : juin, septembre et octobre sont les plus chargés, août reste calme.
+   Le jour et le mois sont des catégories et non des nombres (vendredi ne vaut pas "4 fois lundi") : on les transforme en cases oui/non pour que le modèle donne un poids à chacun.
+3. Test : le modèle apprend sur 2014-2023, puis il est testé sur 2024, une année qu'il n'a jamais vue. On le compare à un modèle naïf qui prédit toujours la moyenne :
+   - Modèle naïf : erreur moyenne de 21,3 accidents/jour, R² = -0,11
+   - Régression linéaire : erreur moyenne de 16,8 accidents/jour, R² = 0,33
+   Le modèle fait mieux que le modèle naïf et explique environ un tiers des variations d'un jour à l'autre. Le reste vient de facteurs qu'il ne connaît pas (météo, jours fériés, événements ponctuels).
+4. Ce que le programme produit :
+   - une courbe qui compare le réel et le prédit, avec une projection pour 2025 ;
+   - un diagramme qui compare, pour chaque jour de la semaine, la moyenne réelle et la moyenne prédite en 2024 ;
+   - une prédiction à la demande : on tape une date et le programme donne le nombre d'accidents prévu (et le nombre réel si la date existe dans les données).
+À retenir : les accidents suivent un rythme régulier (plus en semaine, surtout le vendredi, moins le dimanche, pics en juin et à l'automne). Ce rythme suffit à mieux prévoir qu'une simple moyenne, mais pas à tout expliquer.
 
 Classification:-> I
 Output: Gravite
