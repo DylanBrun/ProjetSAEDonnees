@@ -13,7 +13,8 @@ scripts = [
     "graphique_accidents_par_jour_annees.py",
     "explore_accidents.py",
     "changement_heure.py",
-    "reseau_accidents.py"
+    "reseau_accidents.py",
+    "graphique_accidents_par_jour_annees_prediction.py"
 ]
 env = dict(os.environ, MPLBACKEND="Agg")
 largeur = max(len(s) for s in scripts) + 15
