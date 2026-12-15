@@ -220,16 +220,19 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Fichiers de données trop volumineux pour GitHub (>100 Mo)
-Meteo/Q_01_previous-1950-2024_RR-T-Vent.csv
+Database/Meteo/Q_01_previous-1950-2024_RR-T-Vent.csv
 
 # CSV fusionnés (toutes années) générés par fusion_annees_csv.py
-Cara/caract.csv
-Lieu/lieux.csv
-Usagers/usagers.csv
-Vehicules/vehicules.csv
+Database/Cara/caract.csv
+Database/Lieu/lieux.csv
+Database/Usagers/usagers.csv
+Database/Vehicules/vehicules.csv
 
 # Jointure générée par join_all_csv.py
 accidents.csv
 accidents_par_jour_semaine.csv
 accidents_par_jour_annees.csv
 modele_accidents.pt
+
+# Jointure générée par classification_gravite.py
+Database/accidents_vehicules1.csv
